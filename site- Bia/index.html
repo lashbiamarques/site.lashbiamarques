@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bia Marques | Lash Designer & Micropigmentação — Rio Branco/AC</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['"Cormorant Garamond"', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+      colors: {
+        nude: {
+          50:  '#fbf7f4',
+          100: '#f5ede4',
+          200: '#ebdcc9',
+          300: '#dcc4a9',
+          400: '#c8a583',
+          500: '#b28866',
+          600: '#9a6f52',
+          700: '#7b5842',
+          800: '#5c4232',
+          900: '#3d2b21',
+        },
+        blush: {
+          50:  '#fdf7f8',
+          100: '#fbeef1',
+          200: '#f7dde3',
+          300: '#f0c5cf',
+          400: '#e5a5b4',
+          500: '#d68699',
+          600: '#c26a80',
+        },
+        cream: '#fdfaf7',
+        mocha: '#a68566',
+        rose: '#e5b8c2',
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #fdfaf7;
+    color: #3d2b21;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .italic-accent { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);}
+  .marquee-track { display: inline-flex; animation: scroll 45s linear infinite; white-space: nowrap;}
+  @keyframes scroll { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #5c4232 0%, #3d2b21 100%);
+    transition: all .3s ease;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #7b5842 0%, #5c4232 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -20px rgba(198,106,128,.4);
+  }
+  .btn-outline { border: 1px solid #3d2b21; transition: all .3s ease;}
+  .btn-outline:hover { background: #3d2b21; color: #fdfaf7;}
+
+  .btn-blush {
+    background: linear-gradient(135deg, #f0c5cf 0%, #e5a5b4 100%);
+    color: #3d2b21;
+    transition: all .3s ease;
+  }
+  .btn-blush:hover {
+    background: linear-gradient(135deg, #e5a5b4 0%, #d68699 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -20px rgba(214,134,153,.5);
+  }
+
+  .service-card { transition: all .5s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -30px rgba(198,106,128,.3);}
+  .service-card:hover .service-img { transform: scale(1.08); }
+  .service-img { transition: transform .8s ease; }
+
+  .nav-link { position: relative;}
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:#c26a80; transition: width .3s ease;}
+  .nav-link:hover::after { width:100%;}
+
+  .faq-item summary::-webkit-details-marker { display:none;}
+  .faq-item summary { list-style: none; cursor: pointer;}
+  .faq-item[open] .faq-plus { transform: rotate(45deg);}
+  .faq-plus { transition: transform .3s ease;}
+
+  .ba-container { position: relative; overflow: hidden; user-select: none; cursor: ew-resize;}
+  .ba-after { position: absolute; inset: 0; overflow: hidden; width: 50%;}
+  .ba-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: #fdfaf7; left: 50%; transform: translateX(-50%); pointer-events: none;}
+  .ba-handle::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #fdfaf7; transform: translate(-50%,-50%);
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+  .ba-handle::before {
+    content: '⇔'; position: absolute; top: 50%; left: 50%;
+    color: #c26a80; font-size: 18px; z-index: 2;
+    transform: translate(-50%,-50%);
+  }
+
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; z-index: 0; pointer-events: none;}
+  .blob-pink { background: #f0c5cf; }
+  .blob-nude { background: #ebdcc9; }
+  .blob-cream { background: #fbeef1; }
+
+  .gallery-item { position: relative; overflow: hidden; cursor: pointer; }
+  .gallery-item img { transition: transform .6s ease; }
+  .gallery-item:hover img { transform: scale(1.1); }
+  .gallery-item .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(61,43,33,.75), transparent 60%);
+    opacity: 0; transition: opacity .4s ease;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .modal { position: fixed; inset: 0; background: rgba(61,43,33,.85); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(8px);}
+  .modal.active { display: flex; }
+  .modal-content { position: relative; max-width: 90vw; max-height: 90vh;}
+
+  .testimonial-slider { overflow: hidden; }
+  .testimonial-track { display: flex; transition: transform .6s ease;}
+  .testimonial-slide { flex: 0 0 100%; padding: 0 8px;}
+
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 40;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px rgba(37,211,102,.4);
+    animation: pulse 2s infinite;
+    transition: transform .3s ease;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(37,211,102,.4);}
+    50% { box-shadow: 0 10px 40px rgba(37,211,102,.7);}
+  }
+
+  .back-top {
+    position: fixed; bottom: 100px; right: 24px; z-index: 40;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #3d2b21; color: #fdfaf7;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto;}
+  .back-top:hover { transform: translateY(-4px);}
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 60;
+    background: linear-gradient(135deg, #3d2b21 0%, #5c4232 100%);
+    transform: translateX(100%);
+    transition: transform .5s ease;
+  }
+  .mobile-menu.active { transform: translateX(0);}
+
+  .stars { letter-spacing: 2px; color: #c26a80;}
+
+  .tab-btn { transition: all .3s ease; }
+  .tab-btn.active { background: #3d2b21; color: #fdfaf7; border-color: #3d2b21;}
+
+  .booking-step { display: none; }
+  .booking-step.active { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);}}
+
+  .progress-bar { background: #fbeef1; height: 4px; border-radius: 2px; overflow: hidden;}
+  .progress-fill { background: linear-gradient(90deg, #c26a80, #5c4232); height: 100%; transition: width .4s ease;}
+
+  .form-input {
+    width: 100%; padding: 14px 18px; border-radius: 12px;
+    border: 1px solid #f7dde3; background: #fdfaf7;
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    transition: border .3s ease;
+  }
+  .form-input:focus { outline: none; border-color: #c26a80;}
+
+  .service-select {
+    border: 2px solid #f7dde3; padding: 20px; border-radius: 16px;
+    cursor: pointer; transition: all .3s ease; text-align: left;
+    background: #fdfaf7;
+  }
+  .service-select:hover { border-color: #e5a5b4; background: #fdf7f8; }
+  .service-select.selected { border-color: #3d2b21; background: #fbeef1;}
+
+  .counter { display: inline-block; }
+
+  .grain::before {
+    content:''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(61,43,33,.04) 1px, transparent 1px);
+    background-size: 3px 3px; pointer-events: none;
+  }
+
+  /* Suave gradiente rosa nas seções */
+  .bg-blush-fade {
+    background: linear-gradient(180deg, #fdfaf7 0%, #fdf7f8 50%, #fdfaf7 100%);
+  }
+
+  /* Estado de fallback caso a imagem local ainda não tenha sido adicionada */
+  .img-fallback {
+    background: linear-gradient(135deg, #f5ede4 0%, #f7dde3 100%);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============= NAV ============= -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-cream/85 border-b border-blush-100 transition-all">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-display text-xl italic">B</div>
+      <div class="leading-tight">
+        <div class="font-display text-xl text-nude-900 leading-none">Bia<span class="italic-accent text-blush-600"> Marques</span></div>
+        <div class="text-[10px] tracking-[0.25em] uppercase text-nude-700 mt-1">Lash & Micropig.</div>
+      </div>
+    </a>
+    <div class="hidden lg:flex items-center gap-9 text-sm text-nude-800">
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#galeria" class="nav-link">Galeria</a>
+      <a href="#antes-depois" class="nav-link">Antes & Depois</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#depoimentos" class="nav-link">Clientes</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contato" class="nav-link">Contato</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="openBooking()" class="hidden sm:inline-flex btn-primary text-cream text-xs md:text-sm px-5 md:px-6 py-3 rounded-full tracking-wider uppercase">
+        Agendar
+      </button>
+      <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center text-nude-900">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="mobile-menu">
+  <div class="p-8 flex flex-col h-full text-cream">
+    <div class="flex justify-between items-center mb-12">
+      <div class="font-display text-2xl italic">Bia <span class="text-blush-300">Marques</span></div>
+      <button onclick="toggleMobileMenu()" class="w-10 h-10 flex items-center justify-center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-5 font-display text-3xl">
+      <a href="#servicos" onclick="toggleMobileMenu()">Serviços</a>
+      <a href="#galeria" onclick="toggleMobileMenu()">Galeria</a>
+      <a href="#antes-depois" onclick="toggleMobileMenu()">Antes & Depois</a>
+      <a href="#sobre" onclick="toggleMobileMenu()">Sobre</a>
+      <a href="#depoimentos" onclick="toggleMobileMenu()">Clientes</a>
+      <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+      <a href="#contato" onclick="toggleMobileMenu()">Contato</a>
+    </nav>
+    <div class="mt-auto">
+      <button onclick="toggleMobileMenu(); openBooking()" class="w-full bg-blush-200 text-nude-900 py-4 rounded-full text-sm tracking-wider uppercase font-medium">
+        Agendar horário
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============= HERO ============= -->
+<section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden grain bg-blush-fade">
+  <div class="blob blob-pink w-72 h-72 -top-10 -left-10"></div>
+  <div class="blob blob-nude w-96 h-96 top-40 -right-20"></div>
+  <div class="blob blob-cream w-80 h-80 bottom-0 left-1/2"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7 relative z-10">
+      <div class="reveal inline-flex items-center gap-3 mb-8 text-xs tracking-[0.3em] uppercase text-blush-600">
+        <span class="w-8 h-px bg-blush-500"></span>
+        Lash Designer • Rio Branco/AC
+      </div>
+      <h1 class="reveal font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] text-nude-900">
+        O olhar<br>
+        que <span class="italic-accent text-blush-600">fala</span><br>
+        por você <span class="italic-accent">antes</span><br>
+        de qualquer palavra.
+      </h1>
+      <p class="reveal reveal-delay-1 mt-8 max-w-xl text-nude-800/80 text-base md:text-lg leading-relaxed">
+        Extensão de cílios, micropigmentação labial e shadow feitas com técnica, higiene impecável e um resultado que você não vai querer tirar mais.
+      </p>
+      <div class="reveal reveal-delay-2 mt-10 flex flex-wrap gap-4">
+        <button onclick="openBooking()" class="btn-primary text-cream px-8 py-4 rounded-full text-sm tracking-wider uppercase inline-flex items-center gap-2">
+          Agendar pelo WhatsApp
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <a href="#servicos" class="btn-outline text-nude-900 px-8 py-4 rounded-full text-sm tracking-wider uppercase">
+          Ver serviços
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal reveal-delay-3 mt-16 grid grid-cols-3 gap-4 md:gap-8 max-w-lg" id="statsSection">
+        <div>
+          <div class="font-display text-4xl md:text-5xl text-nude-900">+<span class="counter" data-target="500">0</span></div>
+          <div class="text-[11px] tracking-widest uppercase text-nude-700 mt-1">Clientes satisfeitas</div>
+        </div>
+        <div class="border-l border-blush-200 pl-4 md:pl-8">
+          <div class="font-display text-4xl md:text-5xl text-nude-900"><span class="counter" data-target="5" data-decimal="true">0</span>.0<span class="text-blush-500">★</span></div>
+          <div class="text-[11px] tracking-widest uppercase text-nude-700 mt-1">Avaliação Instagram</div>
+        </div>
+        <div class="border-l border-blush-200 pl-4 md:pl-8">
+          <div class="font-display text-4xl md:text-5xl text-nude-900"><span class="counter" data-target="100">0</span>%</div>
+          <div class="text-[11px] tracking-widest uppercase text-nude-700 mt-1">Higiene certificada</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right visual -->
+    <div class="lg:col-span-5 relative z-10 reveal reveal-delay-2">
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-blush-200/60 to-transparent rounded-[2.5rem] blur-2xl"></div>
+        <div class="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl ring-4 ring-blush-100 img-fallback">
+          <img src="./imagens/cilios-close.jpg" alt="Extensão de cílios feita por Bia Marques" class="w-full h-full object-cover" onerror="this.style.display='none';">
+          <div class="absolute inset-0 bg-gradient-to-t from-nude-900/40 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 backdrop-blur-md bg-cream/80 rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-display italic">B</div>
+            <div class="flex-1">
+              <div class="text-xs tracking-widest uppercase text-blush-600">@lashbiamarques</div>
+              <div class="text-sm font-medium text-nude-900">Siga no Instagram →</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-6 -left-6 bg-cream border border-blush-100 rounded-2xl shadow-xl p-4 max-w-[180px] hidden md:block">
+          <div class="stars text-sm">★★★★★</div>
+          <div class="text-xs text-nude-800 mt-2 italic">"Nunca mais uso rímel."</div>
+          <div class="text-[10px] tracking-widest uppercase text-blush-600 mt-2">— Cliente Bia</div>
+        </div>
+        <div class="absolute -top-4 -right-4 bg-gradient-to-br from-blush-300 to-blush-500 text-nude-900 rounded-full w-24 h-24 flex flex-col items-center justify-center shadow-xl">
+          <div class="font-display italic text-xl leading-none">100%</div>
+          <div class="text-[9px] tracking-widest uppercase mt-1 text-center">técnica<br>& higiene</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MARQUEE ============= -->
+<section class="border-y border-blush-200 bg-gradient-to-r from-blush-100 via-nude-100 to-blush-100 py-6">
+  <div class="marquee">
+    <div class="marquee-track font-display text-3xl md:text-4xl text-nude-900 italic">
+      <span class="mx-8">Extensão de Cílios</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Micropigmentação Labial</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Shadow de Sobrancelha</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Volume Russo</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Fio a Fio</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Design Personalizado</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Extensão de Cílios</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Micropigmentação Labial</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Shadow de Sobrancelha</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Volume Russo</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Fio a Fio</span><span class="mx-8 text-blush-500">✦</span>
+      <span class="mx-8">Design Personalizado</span><span class="mx-8 text-blush-500">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SERVIÇOS ============= -->
+<section id="servicos" class="py-24 md:py-32 relative overflow-hidden">
+  <div class="blob blob-pink w-96 h-96 top-40 -left-20"></div>
+  <div class="blob blob-nude w-80 h-80 bottom-20 -right-10"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="grid md:grid-cols-2 gap-10 items-end mb-12 reveal">
+      <div>
+        <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Nossos Serviços</div>
+        <h2 class="font-display text-5xl md:text-6xl lg:text-7xl leading-[0.95] text-nude-900">
+          Beleza <span class="italic-accent text-blush-600">sob medida</span><br>
+          pro seu olhar.
+        </h2>
+      </div>
+      <p class="text-nude-800/80 text-base md:text-lg leading-relaxed">
+        Cada procedimento é planejado com base no formato do seu rosto, tipo de pele e estilo de vida. Nada de padrão único.
+      </p>
+    </div>
+
+    <!-- Tab buttons -->
+    <div class="reveal flex flex-wrap gap-3 mb-10">
+      <button class="tab-btn active px-6 py-3 rounded-full text-sm tracking-wider uppercase border border-blush-200" data-tab="all">Todos</button>
+      <button class="tab-btn px-6 py-3 rounded-full text-sm tracking-wider uppercase border border-blush-200" data-tab="lash">Cílios</button>
+      <button class="tab-btn px-6 py-3 rounded-full text-sm tracking-wider uppercase border border-blush-200" data-tab="lip">Lábios</button>
+      <button class="tab-btn px-6 py-3 rounded-full text-sm tracking-wider uppercase border border-blush-200" data-tab="brow">Sobrancelhas</button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8" id="servicesGrid">
+      <!-- Card Cílios -->
+      <div class="service-card bg-cream border border-blush-100 rounded-3xl overflow-hidden flex flex-col" data-category="lash">
+        <div class="relative h-72 overflow-hidden img-fallback">
+          <img src="./imagens/cilios-close.jpg" alt="Extensão de cílios" class="service-img w-full h-full object-cover" onerror="this.style.display='none';">
+          <div class="absolute top-4 left-4 bg-blush-200/95 backdrop-blur px-3 py-1 rounded-full text-[10px] tracking-widest uppercase text-nude-900">Premium</div>
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-3xl text-nude-900 mb-3">Extensão de Cílios</h3>
+          <p class="text-nude-800/80 text-sm leading-relaxed mb-5">A especialidade da casa. Fio a fio, volume brasileiro, russo ou híbrido — tudo com fios japoneses premium.</p>
+          <ul class="space-y-2 text-sm text-nude-800 mb-6 flex-1">
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Volume brasileiro, russo e híbrido</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Fios premium ultraleves</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Durabilidade de até 30 dias</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Manutenção quinzenal disponível</li>
+          </ul>
+          <button onclick="openBooking('lash')" class="mt-auto btn-outline text-nude-900 py-3 rounded-full text-xs tracking-wider uppercase">Agendar cílios</button>
+        </div>
+      </div>
+
+      <!-- Card Lábios -->
+      <div class="service-card bg-nude-900 text-cream rounded-3xl overflow-hidden flex flex-col" data-category="lip">
+        <div class="relative h-72 overflow-hidden img-fallback">
+          <img src="./imagens/labial.jpg" alt="Micropigmentação labial" class="service-img w-full h-full object-cover" onerror="this.style.display='none';">
+          <div class="absolute top-4 left-4 bg-blush-400 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase text-nude-900">Destaque</div>
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-3xl mb-3">Micropigmentação Labial</h3>
+          <p class="text-nude-100/80 text-sm leading-relaxed mb-5">Lábios com cor natural, contorno definido e aquele "acabei de morder" que dura anos. Sem batom todo dia.</p>
+          <ul class="space-y-2 text-sm text-nude-100 mb-6 flex-1">
+            <li class="flex items-start gap-2"><span class="text-blush-300 mt-1">✦</span>Efeito aquarela natural</li>
+            <li class="flex items-start gap-2"><span class="text-blush-300 mt-1">✦</span>Correção de cor e contorno</li>
+            <li class="flex items-start gap-2"><span class="text-blush-300 mt-1">✦</span>Retoque incluso</li>
+            <li class="flex items-start gap-2"><span class="text-blush-300 mt-1">✦</span>Anestésico tópico de ponta</li>
+          </ul>
+          <button onclick="openBooking('lip')" class="mt-auto bg-blush-200 text-nude-900 py-3 rounded-full text-xs tracking-wider uppercase hover:bg-blush-300 transition">Agendar lábios</button>
+        </div>
+      </div>
+
+      <!-- Card Sobrancelha -->
+      <div class="service-card bg-cream border border-blush-100 rounded-3xl overflow-hidden flex flex-col" data-category="brow">
+        <div class="relative h-72 overflow-hidden img-fallback">
+          <img src="./imagens/sobrancelha.jpg" alt="Micropigmentação de sobrancelha shadow" class="service-img w-full h-full object-cover" onerror="this.style.display='none';">
+          <div class="absolute top-4 left-4 bg-blush-200/95 backdrop-blur px-3 py-1 rounded-full text-[10px] tracking-widest uppercase text-nude-900">3D</div>
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <h3 class="font-display text-3xl text-nude-900 mb-3">Micropig. Shadow</h3>
+          <p class="text-nude-800/80 text-sm leading-relaxed mb-5">Sobrancelhas com efeito esfumado 3D, densidade natural e simetria perfeita. Acorda pronta.</p>
+          <ul class="space-y-2 text-sm text-nude-800 mb-6 flex-1">
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Efeito shadow / esfumado</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Design personalizado</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Simetria e proporção áurea</li>
+            <li class="flex items-start gap-2"><span class="text-blush-500 mt-1">✦</span>Sessão de retoque incluída</li>
+          </ul>
+          <button onclick="openBooking('brow')" class="mt-auto btn-outline text-nude-900 py-3 rounded-full text-xs tracking-wider uppercase">Agendar sobrancelha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= GALERIA ============= -->
+<section id="galeria" class="py-24 md:py-32 bg-gradient-to-b from-blush-50 via-blush-100 to-blush-50 relative overflow-hidden">
+  <div class="blob blob-cream w-96 h-96 top-40 right-0 opacity-40"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Galeria</div>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95] text-nude-900">
+        Trabalhos <span class="italic-accent text-blush-600">reais</span> feitos pela Bia.
+      </h2>
+      <p class="mt-6 text-nude-800/80 text-lg">Clique em qualquer imagem para ampliar.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 reveal">
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(0)">
+        <img src="./imagens/cilios-close.jpg" alt="Cílios" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Extensão de Cílios</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(1)">
+        <img src="./imagens/labial.jpg" alt="Labial" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Micropig. Labial</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(2)">
+        <img src="./imagens/sobrancelha.jpg" alt="Sobrancelha" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Shadow Sobrancelha</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(3)">
+        <img src="./imagens/cliente-sorrindo.jpg" alt="Cliente satisfeita" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Resultado Final</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(0)">
+        <img src="./imagens/cilios-close.jpg" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Volume Brasileiro</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(2)">
+        <img src="./imagens/sobrancelha.jpg" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Design de Brow</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(1)">
+        <img src="./imagens/labial.jpg" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Efeito Aquarela</span></div>
+      </div>
+      <div class="gallery-item rounded-2xl aspect-square img-fallback" onclick="openLightbox(3)">
+        <img src="./imagens/cliente-sorrindo.jpg" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        <div class="gallery-overlay"><span class="text-cream text-sm font-medium">Cliente Feliz ✨</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ANTES E DEPOIS ============= -->
+<section id="antes-depois" class="py-24 md:py-32 relative overflow-hidden">
+  <div class="blob blob-pink w-96 h-96 top-20 right-0 opacity-40"></div>
+  <div class="blob blob-nude w-80 h-80 bottom-10 -left-20"></div>
+  <div class="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Antes & Depois</div>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95] text-nude-900">
+        Arraste e veja a <span class="italic-accent text-blush-600">transformação</span>.
+      </h2>
+      <p class="mt-6 text-nude-800/80 text-lg">Deslize a barra para comparar o antes e o depois.</p>
+    </div>
+
+    <div class="flex justify-center gap-2 mb-8 flex-wrap reveal">
+      <button class="ba-tab active px-5 py-2 rounded-full text-xs tracking-widest uppercase border border-nude-400 bg-nude-900 text-cream" data-ba="0">Cílios</button>
+      <button class="ba-tab px-5 py-2 rounded-full text-xs tracking-widest uppercase border border-blush-300 text-nude-900" data-ba="1">Lábios</button>
+      <button class="ba-tab px-5 py-2 rounded-full text-xs tracking-widest uppercase border border-blush-300 text-nude-900" data-ba="2">Sobrancelhas</button>
+    </div>
+
+    <div class="reveal ba-container rounded-3xl aspect-[16/10] shadow-2xl bg-blush-100 ring-4 ring-blush-100" id="baContainer">
+      <img id="baBefore" src="./imagens/cliente-sorrindo.jpg" alt="Antes" class="w-full h-full object-cover" onerror="this.style.display='none';">
+      <div class="ba-after">
+        <img id="baAfter" src="./imagens/cilios-close.jpg" alt="Depois" class="w-full h-full object-cover" onerror="this.style.display='none';">
+      </div>
+      <div class="ba-handle" id="baHandle"></div>
+      <div class="absolute top-4 left-4 bg-cream/90 backdrop-blur px-3 py-1.5 rounded-full text-[10px] tracking-widest uppercase text-nude-900">Antes</div>
+      <div class="absolute top-4 right-4 bg-blush-400 text-nude-900 px-3 py-1.5 rounded-full text-[10px] tracking-widest uppercase font-medium">Depois</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SOBRE ============= -->
+<section id="sobre" class="py-24 md:py-32 bg-gradient-to-br from-blush-50 to-nude-100 relative overflow-hidden">
+  <div class="blob blob-pink w-80 h-80 top-10 right-10 opacity-40"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-br from-blush-200/60 to-transparent rounded-[2.5rem] blur-2xl"></div>
+        <div class="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl ring-4 ring-blush-100 img-fallback">
+          <img src="./imagens/cliente-sorrindo.jpg" alt="Cliente satisfeita com o trabalho da Bia" class="w-full h-full object-cover" onerror="this.style.display='none';">
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-nude-900 text-cream rounded-2xl p-5 shadow-xl max-w-[200px]">
+          <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-1">Beatriz Marques</div>
+          <div class="font-display italic text-2xl">Lash Designer</div>
+          <div class="text-xs text-blush-200 mt-1">& Micropigmentadora</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 reveal reveal-delay-1">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Quem é a Bia</div>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.95] text-nude-900 mb-8">
+        Um <span class="italic-accent text-blush-600">olhar clínico</span><br>
+        pra cada rosto que passa aqui.
+      </h2>
+      <div class="space-y-5 text-nude-800/90 text-base md:text-lg leading-relaxed">
+        <p>Sou <strong class="text-nude-900">Beatriz Marques</strong> — Lash Designer e Micropigmentadora em Rio Branco/AC. Trabalho todo dia com a mesma obsessão: fazer você sair do estúdio se olhando no espelho e não acreditando que é você.</p>
+        <p>Antes de qualquer procedimento, eu escuto. Analiso o formato do seu rosto, seu estilo de vida, sua rotina. Só depois desenho o que combina com <em class="italic-accent text-blush-600">você</em> — não com uma tendência do Instagram.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5 mt-10">
+        <div class="border-t border-blush-300 pt-4">
+          <div class="text-blush-500 text-lg mb-2">✦</div>
+          <div class="font-medium text-nude-900 mb-1">Formação contínua</div>
+          <div class="text-xs text-nude-700">Cursos nas principais escolas do país</div>
+        </div>
+        <div class="border-t border-blush-300 pt-4">
+          <div class="text-blush-500 text-lg mb-2">✦</div>
+          <div class="font-medium text-nude-900 mb-1">Higiene hospitalar</div>
+          <div class="text-xs text-nude-700">Materiais descartáveis e esterilização total</div>
+        </div>
+        <div class="border-t border-blush-300 pt-4">
+          <div class="text-blush-500 text-lg mb-2">✦</div>
+          <div class="font-medium text-nude-900 mb-1">Atendimento humano</div>
+          <div class="text-xs text-nude-700">Você é gente, não é agenda</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= WHY / DIFERENCIAIS ============= -->
+<section class="py-24 md:py-32 relative overflow-hidden">
+  <div class="blob blob-cream w-96 h-96 top-20 right-0 opacity-40"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Por que a Bia</div>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95] text-nude-900">
+        Não é só técnica. É <span class="italic-accent text-blush-600">olhar clínico</span>.
+      </h2>
+      <p class="mt-6 text-nude-800/80 text-lg max-w-2xl">Higiene rigorosa, produtos de ponta e um atendimento que entende sua rotina, seu rosto e o resultado que você quer.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal p-6 bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl hover:shadow-xl transition border border-blush-100">
+        <div class="font-display text-5xl text-blush-500 italic mb-3">01</div>
+        <div class="font-display text-2xl text-nude-900 mb-2">Higiene impecável</div>
+        <p class="text-sm text-nude-800/80">Materiais descartáveis, esterilização hospitalar e ambiente pensado pra sua segurança.</p>
+      </div>
+      <div class="reveal reveal-delay-1 p-6 bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl hover:shadow-xl transition border border-blush-100">
+        <div class="font-display text-5xl text-blush-500 italic mb-3">02</div>
+        <div class="font-display text-2xl text-nude-900 mb-2">Técnica avançada</div>
+        <p class="text-sm text-nude-800/80">Formação constante nas melhores escolas do país. Nada de "aprendi no YouTube".</p>
+      </div>
+      <div class="reveal reveal-delay-2 p-6 bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl hover:shadow-xl transition border border-blush-100">
+        <div class="font-display text-5xl text-blush-500 italic mb-3">03</div>
+        <div class="font-display text-2xl text-nude-900 mb-2">Design personalizado</div>
+        <p class="text-sm text-nude-800/80">Cada rosto é único. Seu procedimento é planejado antes de qualquer aplicação.</p>
+      </div>
+      <div class="reveal reveal-delay-3 p-6 bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl hover:shadow-xl transition border border-blush-100">
+        <div class="font-display text-5xl text-blush-500 italic mb-3">04</div>
+        <div class="font-display text-2xl text-nude-900 mb-2">Pós-atendimento</div>
+        <p class="text-sm text-nude-800/80">Acompanhamento no WhatsApp, orientações claras e retoques com prazo garantido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROCESSO ============= -->
+<section id="processo" class="py-24 md:py-32 bg-nude-900 text-cream relative overflow-hidden">
+  <div class="blob w-96 h-96 top-40 -right-32 opacity-25" style="background:#e5a5b4"></div>
+  <div class="blob w-80 h-80 bottom-20 -left-20 opacity-20" style="background:#c26a80"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-end mb-16 reveal">
+      <div>
+        <div class="text-xs tracking-[0.3em] uppercase text-blush-300 mb-4">— Como Funciona</div>
+        <h2 class="font-display text-5xl md:text-6xl leading-[0.95]">
+          Do primeiro <span class="italic-accent text-blush-300">oi</span><br>
+          ao seu novo olhar.
+        </h2>
+      </div>
+      <p class="text-nude-100/70 text-lg max-w-md">Simples, direto e sem surpresa. Você sabe cada passo antes de começar.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal border-t border-blush-400/40 pt-6">
+        <div class="font-display font-light text-6xl text-blush-300 mb-4">1</div>
+        <div class="font-display text-2xl mb-2">Chame no WhatsApp</div>
+        <p class="text-sm text-nude-100/70">Manda uma mensagem contando o que você quer. Respondo rapidinho.</p>
+      </div>
+      <div class="reveal reveal-delay-1 border-t border-blush-400/40 pt-6">
+        <div class="font-display font-light text-6xl text-blush-300 mb-4">2</div>
+        <div class="font-display text-2xl mb-2">Diagnóstico</div>
+        <p class="text-sm text-nude-100/70">Analiso seu caso, indico o melhor procedimento e passo valor sem enrolação.</p>
+      </div>
+      <div class="reveal reveal-delay-2 border-t border-blush-400/40 pt-6">
+        <div class="font-display font-light text-6xl text-blush-300 mb-4">3</div>
+        <div class="font-display text-2xl mb-2">Agendamento</div>
+        <p class="text-sm text-nude-100/70">Escolhemos o melhor dia e horário pra você. Confirmação automática.</p>
+      </div>
+      <div class="reveal reveal-delay-3 border-t border-blush-400/40 pt-6">
+        <div class="font-display font-light text-6xl text-blush-300 mb-4">4</div>
+        <div class="font-display text-2xl mb-2">Resultado</div>
+        <p class="text-sm text-nude-100/70">Você sai do estúdio se sentindo outra pessoa. Literalmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= DEPOIMENTOS ============= -->
+<section id="depoimentos" class="py-24 md:py-32 relative overflow-hidden">
+  <div class="blob blob-pink w-96 h-96 top-40 -left-20 opacity-35"></div>
+  <div class="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Clientes</div>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95] text-nude-900">
+        Quem <span class="italic-accent text-blush-600">experimentou</span>, voltou.
+      </h2>
+      <p class="mt-6 text-nude-800/80 text-lg">Autoestima em alta, feedbacks reais e uma agenda que vive lotada.</p>
+    </div>
+
+    <div class="reveal relative">
+      <div class="testimonial-slider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-slide">
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"Fiz extensão com a Bia e simplesmente não uso mais rímel. Ficou natural, leve e durou muito mais do que eu esperava. Já indiquei pra todo mundo."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">M</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Maria L.</div>
+                    <div class="text-xs text-blush-600">Cliente há 8 meses</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"A micropigmentação labial mudou meu rosto. A cor ficou linda, o processo foi tranquilo e o resultado é exatamente o que eu queria. Recomendo demais."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">J</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Juliana S.</div>
+                    <div class="text-xs text-blush-600">Micropigmentação labial</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"Sou super detalhista e a Bia entendeu tudo o que eu queria nas sobrancelhas. Simetria perfeita, atendimento impecável e um ambiente super clean."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">C</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Camila R.</div>
+                    <div class="text-xs text-blush-600">Shadow de sobrancelha</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"Melhor decisão! Ambiente super limpo, a Bia atenciosa demais e o resultado do volume russo ficou de outro mundo. Já virei cliente fiel."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">A</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Amanda P.</div>
+                    <div class="text-xs text-blush-600">Volume russo</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"Que profissional maravilhosa! Cuidou de cada detalhe da minha sobrancelha, respeitou meu formato de rosto e ainda me ensinou como cuidar em casa."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">R</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Renata M.</div>
+                    <div class="text-xs text-blush-600">Design de sobrancelha</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-3xl p-8 border border-blush-100">
+                <div class="stars text-lg mb-4">★★★★★</div>
+                <p class="text-nude-900 font-display italic text-xl leading-snug mb-6">"Foi minha primeira vez fazendo cílios e estou apaixonada. A Bia explica tudo, o processo é tranquilo e o resultado é lindo demais."</p>
+                <div class="flex items-center gap-3 pt-4 border-t border-blush-200">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-nude-900 to-blush-500 text-cream flex items-center justify-center font-medium">F</div>
+                  <div>
+                    <div class="font-medium text-nude-900 text-sm">Fernanda G.</div>
+                    <div class="text-xs text-blush-600">Fio a fio</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center items-center gap-4 mt-10">
+        <button onclick="prevTestimonial()" class="w-12 h-12 rounded-full border border-blush-300 flex items-center justify-center text-nude-900 hover:bg-nude-900 hover:text-cream transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="flex gap-2" id="testimonialDots">
+          <button class="w-2 h-2 rounded-full bg-nude-900 dot active"></button>
+          <button class="w-2 h-2 rounded-full bg-blush-200 dot"></button>
+        </div>
+        <button onclick="nextTestimonial()" class="w-12 h-12 rounded-full border border-blush-300 flex items-center justify-center text-nude-900 hover:bg-nude-900 hover:text-cream transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section id="faq" class="py-24 md:py-32 bg-gradient-to-b from-blush-50 to-blush-100">
+  <div class="max-w-4xl mx-auto px-6 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-4">— Perguntas Frequentes</div>
+      <h2 class="font-display text-5xl md:text-6xl leading-[0.95] text-nude-900">
+        Tira as <span class="italic-accent text-blush-600">dúvidas</span><br>
+        antes de agendar.
+      </h2>
+    </div>
+
+    <div class="space-y-3 reveal">
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">Quanto tempo dura uma extensão de cílios?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">Em média 20 a 30 dias, dependendo do seu ciclo de crescimento natural. Com manutenção quinzenal, você mantém o volume sempre em dia.</div>
+      </details>
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">A micropigmentação dói?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">Uso anestésico tópico de alta qualidade que reduz muito o desconforto. A maioria das clientes descreve como "formigamento", não dor.</div>
+      </details>
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">Quanto tempo dura a micropigmentação?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">De 1 a 3 anos, dependendo do seu tipo de pele, cuidados pós-procedimento e exposição solar. Um retoque anual mantém o resultado impecável.</div>
+      </details>
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">Posso fazer maquiagem com extensão de cílios?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">Pode! Mas evite máscaras de cílios oleosas e demaquilantes com óleo. Isso preserva a cola e faz sua extensão durar mais.</div>
+      </details>
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">Como funciona o pagamento?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">Aceito Pix, dinheiro e cartão. Para procedimentos maiores, é possível parcelar. Combinamos tudo no WhatsApp antes de agendar.</div>
+      </details>
+      <details class="faq-item bg-cream rounded-2xl border border-blush-100 overflow-hidden">
+        <summary class="p-6 flex items-center justify-between gap-4">
+          <span class="font-display text-xl text-nude-900">Vocês atendem em qual endereço?</span>
+          <span class="faq-plus text-2xl text-blush-500 flex-shrink-0">+</span>
+        </summary>
+        <div class="px-6 pb-6 text-nude-800/85 text-sm leading-relaxed">Estúdio em R. Piauí, 108 - Papouco, Rio Branco - AC. Fácil acesso e estacionamento na região.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CONTATO COM MAPA REAL ============= -->
+<section id="contato" class="py-24 md:py-32 relative overflow-hidden">
+  <div class="blob blob-pink w-96 h-96 -top-20 -right-20 opacity-30"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-10 reveal">
+      <div class="bg-nude-900 text-cream rounded-[2rem] p-8 md:p-12 relative overflow-hidden">
+        <div class="blob w-64 h-64 -bottom-20 -right-20 opacity-30" style="background:#e5a5b4"></div>
+        <div class="relative z-10">
+          <div class="text-xs tracking-[0.3em] uppercase text-blush-300 mb-4">— Onde Estamos</div>
+          <h2 class="font-display text-4xl md:text-5xl leading-[0.95] mb-8">
+            Estúdio <span class="italic-accent text-blush-300">Bia Marques</span>
+          </h2>
+          <div class="space-y-6 text-nude-100">
+            <div>
+              <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-1">Endereço</div>
+              <div class="text-lg">R. Piauí, 108 - Papouco<br>Rio Branco - AC, 69900-108</div>
+            </div>
+            <div>
+              <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-1">WhatsApp</div>
+              <a href="https://wa.me/5568992397209" target="_blank" class="text-lg hover:text-blush-300 transition">(68) 99239-7209</a>
+            </div>
+            <div>
+              <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-1">Instagram</div>
+              <a href="https://instagram.com/lashbiamarques" target="_blank" class="text-lg hover:text-blush-300 transition">@lashbiamarques</a>
+            </div>
+            <div>
+              <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-1">Horário</div>
+              <div class="text-lg">Seg-Sáb: 9h às 19h<br><span class="text-sm text-blush-200">Atendimento com hora marcada</span></div>
+            </div>
+          </div>
+          <div class="mt-10 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/5568992397209?text=Olá!%20Vim%20do%20site%20e%20quero%20agendar%20um%20horário." target="_blank" class="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1eb954] text-white px-6 py-4 rounded-full text-sm tracking-wider uppercase transition">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+              WhatsApp
+            </a>
+            <button onclick="openBooking()" class="inline-flex items-center justify-center gap-3 bg-blush-200 text-nude-900 px-6 py-4 rounded-full text-sm tracking-wider uppercase hover:bg-blush-300 transition">
+              Agendar online →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-[2rem] overflow-hidden relative min-h-96 shadow-xl ring-4 ring-blush-100">
+        <iframe
+          src="https://www.google.com/maps?q=R.+Piauí,+108+-+Papouco,+Rio+Branco+-+AC,+69900-108&output=embed"
+          class="w-full h-full min-h-96 border-0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="mt-16 text-center max-w-3xl mx-auto reveal">
+      <h3 class="font-display text-4xl md:text-5xl leading-tight text-nude-900">
+        Sua próxima versão começa com<br>
+        <span class="italic-accent text-blush-600">um clique</span>.
+      </h3>
+      <p class="mt-4 text-nude-800/80">Agenda aberta pros próximos dias. Chame no WhatsApp e garanta seu horário antes que lote.</p>
+      <button onclick="openBooking()" class="mt-8 btn-primary text-cream px-10 py-5 rounded-full text-sm tracking-wider uppercase inline-flex items-center gap-3">
+        Quero agendar agora <span>→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="bg-nude-900 text-nude-100 py-16 relative overflow-hidden">
+  <div class="blob w-80 h-80 -top-20 -left-20 opacity-15" style="background:#e5a5b4"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-blush-400/20">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blush-200 to-blush-400 text-nude-900 flex items-center justify-center font-display italic text-2xl">B</div>
+          <div>
+            <div class="font-display text-2xl text-cream">Bia<span class="italic-accent text-blush-300"> Marques</span></div>
+            <div class="text-[10px] tracking-widest uppercase text-blush-200">Lash & Micropigmentação</div>
+          </div>
+        </div>
+        <p class="text-sm text-nude-200 max-w-xs">Lash Designer & Micropigmentação • Rio Branco/AC</p>
+      </div>
+      <div>
+        <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-4">Navegação</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#servicos" class="hover:text-blush-300">Serviços</a></li>
+          <li><a href="#galeria" class="hover:text-blush-300">Galeria</a></li>
+          <li><a href="#antes-depois" class="hover:text-blush-300">Antes & Depois</a></li>
+          <li><a href="#sobre" class="hover:text-blush-300">Sobre a Bia</a></li>
+          <li><a href="#depoimentos" class="hover:text-blush-300">Depoimentos</a></li>
+          <li><a href="#faq" class="hover:text-blush-300">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-[10px] tracking-widest uppercase text-blush-300 mb-4">Contato</div>
+        <ul class="space-y-2 text-sm">
+          <li>R. Piauí, 108 - Papouco</li>
+          <li>Rio Branco - AC</li>
+          <li>(68) 99239-7209</li>
+          <li>@lashbiamarques</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-nude-200">
+      <div>© <span id="footerYear">2026</span> Bia Marques. Todos os direitos reservados.</div>
+      <div class="italic-accent text-blush-300">Feito com carinho pra você brilhar.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============= WHATSAPP FLOAT ============= -->
+<a href="https://wa.me/5568992397209?text=Olá!%20Vim%20do%20site." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.966-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"/></svg>
+</a>
+
+<button id="backTop" class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- LIGHTBOX -->
+<div class="modal" id="lightbox" onclick="closeLightbox(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-cream w-10 h-10 flex items-center justify-center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[85vh] rounded-2xl">
+    <div class="flex justify-between items-center mt-4 text-cream">
+      <button onclick="navLightbox(-1)" class="w-12 h-12 rounded-full border border-cream flex items-center justify-center hover:bg-cream hover:text-nude-900 transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span id="lightboxCaption" class="italic-accent text-xl text-blush-200"></span>
+      <button onclick="navLightbox(1)" class="w-12 h-12 rounded-full border border-cream flex items-center justify-center hover:bg-cream hover:text-nude-900 transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BOOKING -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content bg-cream rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-blush-600 mb-2">— Agendamento</div>
+          <h3 class="font-display text-3xl text-nude-900">Vamos <span class="italic-accent text-blush-600">agendar</span> seu horário</h3>
+        </div>
+        <button onclick="closeBooking()" class="w-10 h-10 rounded-full border border-blush-200 flex items-center justify-center text-nude-900 hover:bg-nude-900 hover:text-cream transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mb-8">
+        <div class="flex justify-between text-xs text-nude-700 mb-2">
+          <span>Etapa <span id="stepNum">1</span> de 4</span>
+          <span id="stepLabel">Serviço</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+      </div>
+
+      <div class="booking-step active" data-step="1">
+        <div class="font-display text-2xl text-nude-900 mb-4">Qual procedimento você quer?</div>
+        <div class="grid gap-3">
+          <div class="service-select" data-service="Extensão de Cílios">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl">👁️</div>
+              <div>
+                <div class="font-medium text-nude-900">Extensão de Cílios</div>
+                <div class="text-xs text-nude-700 mt-1">Volume brasileiro, russo ou híbrido</div>
+              </div>
+            </div>
+          </div>
+          <div class="service-select" data-service="Micropigmentação Labial">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl">💋</div>
+              <div>
+                <div class="font-medium text-nude-900">Micropigmentação Labial</div>
+                <div class="text-xs text-nude-700 mt-1">Efeito aquarela natural</div>
+              </div>
+            </div>
+          </div>
+          <div class="service-select" data-service="Micropigmentação Shadow">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl">✨</div>
+              <div>
+                <div class="font-medium text-nude-900">Micropigmentação Shadow</div>
+                <div class="text-xs text-nude-700 mt-1">Sobrancelhas 3D esfumado</div>
+              </div>
+            </div>
+          </div>
+          <div class="service-select" data-service="Não sei ainda">
+            <div class="flex items-start gap-3">
+              <div class="text-2xl">💬</div>
+              <div>
+                <div class="font-medium text-nude-900">Ainda não sei</div>
+                <div class="text-xs text-nude-700 mt-1">Quero conversar com a Bia primeiro</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-step" data-step="2">
+        <div class="font-display text-2xl text-nude-900 mb-4">Quando fica bom pra você?</div>
+        <label class="block text-xs tracking-widest uppercase text-nude-700 mb-2">Data preferida</label>
+        <input type="date" id="bookDate" class="form-input mb-4">
+        <label class="block text-xs tracking-widest uppercase text-nude-700 mb-2">Turno preferido</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button class="turno-btn form-input text-center" data-turno="Manhã">Manhã</button>
+          <button class="turno-btn form-input text-center" data-turno="Tarde">Tarde</button>
+          <button class="turno-btn form-input text-center" data-turno="Noite">Noite</button>
+        </div>
+      </div>
+
+      <div class="booking-step" data-step="3">
+        <div class="font-display text-2xl text-nude-900 mb-4">Como te chamamos?</div>
+        <label class="block text-xs tracking-widest uppercase text-nude-700 mb-2">Seu nome</label>
+        <input type="text" id="bookName" placeholder="Ex: Maria Silva" class="form-input mb-4">
+        <label class="block text-xs tracking-widest uppercase text-nude-700 mb-2">WhatsApp</label>
+        <input type="tel" id="bookPhone" placeholder="(68) 99999-9999" class="form-input mb-4">
+        <label class="block text-xs tracking-widest uppercase text-nude-700 mb-2">Alguma observação? <span class="text-nude-400 normal-case">(opcional)</span></label>
+        <textarea id="bookNote" rows="3" placeholder="Ex: Primeira vez fazendo, alergia a..." class="form-input"></textarea>
+      </div>
+
+      <div class="booking-step" data-step="4">
+        <div class="font-display text-2xl text-nude-900 mb-4">Confere se tá tudo certo:</div>
+        <div class="bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl p-6 space-y-3 text-sm border border-blush-100">
+          <div class="flex justify-between border-b border-blush-200 pb-2">
+            <span class="text-nude-700">Serviço:</span>
+            <span class="font-medium text-nude-900" id="confirmService">—</span>
+          </div>
+          <div class="flex justify-between border-b border-blush-200 pb-2">
+            <span class="text-nude-700">Data:</span>
+            <span class="font-medium text-nude-900" id="confirmDate">—</span>
+          </div>
+          <div class="flex justify-between border-b border-blush-200 pb-2">
+            <span class="text-nude-700">Turno:</span>
+            <span class="font-medium text-nude-900" id="confirmTurno">—</span>
+          </div>
+          <div class="flex justify-between border-b border-blush-200 pb-2">
+            <span class="text-nude-700">Nome:</span>
+            <span class="font-medium text-nude-900" id="confirmName">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-nude-700">WhatsApp:</span>
+            <span class="font-medium text-nude-900" id="confirmPhone">—</span>
+          </div>
+        </div>
+        <p class="text-xs text-nude-700 mt-4 text-center">Ao confirmar, você será direcionada ao WhatsApp da Bia com sua mensagem pronta.</p>
+      </div>
+
+      <div class="booking-step" data-step="5">
+        <div class="text-center py-8">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blush-200 to-blush-400 mx-auto flex items-center justify-center text-4xl mb-6">✨</div>
+          <div class="font-display text-3xl text-nude-900 mb-3">Solicitação enviada!</div>
+          <p class="text-nude-800/80 mb-6">A Bia vai te responder no WhatsApp em instantes com a confirmação do horário.</p>
+          <button onclick="closeBooking()" class="btn-outline text-nude-900 px-8 py-3 rounded-full text-xs tracking-wider uppercase">Fechar</button>
+        </div>
+      </div>
+
+      <div class="flex justify-between gap-3 mt-8" id="bookingNav">
+        <button onclick="prevStep()" id="btnPrev" class="btn-outline text-nude-900 px-6 py-3 rounded-full text-xs tracking-wider uppercase invisible">← Voltar</button>
+        <button onclick="nextStep()" id="btnNext" class="btn-primary text-cream px-6 py-3 rounded-full text-xs tracking-wider uppercase ml-auto">Próximo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) navbar.classList.add('shadow-md');
+  else navbar.classList.remove('shadow-md');
+  if (window.scrollY > 400) backTop.classList.add('visible');
+  else backTop.classList.remove('visible');
+});
+
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('active');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(counter => {
+        const target = +counter.dataset.target;
+        const isDecimal = counter.dataset.decimal;
+        let current = 0;
+        const step = target / 60;
+        const tick = () => {
+          current += step;
+          if (current < target) {
+            counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+            requestAnimationFrame(tick);
+          } else {
+            counter.textContent = isDecimal ? target.toFixed(1) : target;
+          }
+        };
+        tick();
+      });
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+counterObserver.observe(document.getElementById('statsSection'));
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.tab;
+    document.querySelectorAll('#servicesGrid > div').forEach(card => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.style.display = '';
+        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => { card.style.display = 'none'; }, 300);
+      }
+    });
+  });
+});
+
+const galleryImages = [
+  { src: './imagens/cilios-close.jpg', caption: 'Extensão de Cílios' },
+  { src: './imagens/labial.jpg', caption: 'Micropigmentação Labial' },
+  { src: './imagens/sobrancelha.jpg', caption: 'Shadow de Sobrancelha' },
+  { src: './imagens/cliente-sorrindo.jpg', caption: 'Cliente Satisfeita' }
+];
+let currentLb = 0;
+function openLightbox(i) {
+  currentLb = i;
+  document.getElementById('lightboxImg').src = galleryImages[i].src;
+  document.getElementById('lightboxCaption').textContent = galleryImages[i].caption;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox(e) {
+  if (e && e.target.id !== 'lightbox') return;
+  document.getElementById('lightbox').classList.remove('active');
+}
+function navLightbox(dir) {
+  currentLb = (currentLb + dir + galleryImages.length) % galleryImages.length;
+  openLightbox(currentLb);
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('active')) {
+    if (e.key === 'ArrowLeft') navLightbox(-1);
+    if (e.key === 'ArrowRight') navLightbox(1);
+    if (e.key === 'Escape') closeLightbox();
+  }
+});
+
+const baData = [
+  { before: './imagens/cliente-sorrindo.jpg', after: './imagens/cilios-close.jpg' },
+  { before: './imagens/cliente-sorrindo.jpg', after: './imagens/labial.jpg' },
+  { before: './imagens/cliente-sorrindo.jpg', after: './imagens/sobrancelha.jpg' }
+];
+const baContainer = document.getElementById('baContainer');
+const baAfter = baContainer.querySelector('.ba-after');
+const baHandle = document.getElementById('baHandle');
+let isDragging = false;
+function setBa(pct) {
+  pct = Math.max(0, Math.min(100, pct));
+  baAfter.style.width = pct + '%';
+  baHandle.style.left = pct + '%';
+}
+function moveBa(e) {
+  if (!isDragging) return;
+  const rect = baContainer.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  setBa((x / rect.width) * 100);
+}
+baContainer.addEventListener('mousedown', (e) => { isDragging = true; moveBa(e); });
+document.addEventListener('mousemove', moveBa);
+document.addEventListener('mouseup', () => isDragging = false);
+baContainer.addEventListener('touchstart', (e) => { isDragging = true; moveBa(e); });
+document.addEventListener('touchmove', moveBa);
+document.addEventListener('touchend', () => isDragging = false);
+setBa(50);
+
+document.querySelectorAll('.ba-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ba-tab').forEach(t => {
+      t.classList.remove('active','bg-nude-900','text-cream');
+      t.classList.add('text-nude-900');
+    });
+    tab.classList.add('active','bg-nude-900','text-cream');
+    tab.classList.remove('text-nude-900');
+    const idx = +tab.dataset.ba;
+    document.getElementById('baBefore').src = baData[idx].before;
+    document.getElementById('baAfter').src = baData[idx].after;
+    setBa(50);
+  });
+});
+
+let testimonialIndex = 0;
+const testimonialTotal = 2;
+function updateTestimonial() {
+  document.getElementById('testimonialTrack').style.transform = `translateX(-${testimonialIndex * 100}%)`;
+  document.querySelectorAll('#testimonialDots .dot').forEach((d, i) => {
+    d.classList.toggle('bg-nude-900', i === testimonialIndex);
+    d.classList.toggle('bg-blush-200', i !== testimonialIndex);
+  });
+}
+function nextTestimonial() { testimonialIndex = (testimonialIndex + 1) % testimonialTotal; updateTestimonial(); }
+function prevTestimonial() { testimonialIndex = (testimonialIndex - 1 + testimonialTotal) % testimonialTotal; updateTestimonial(); }
+document.querySelectorAll('#testimonialDots .dot').forEach((d, i) => {
+  d.addEventListener('click', () => { testimonialIndex = i; updateTestimonial(); });
+});
+setInterval(nextTestimonial, 6000);
+
+let bookingData = { service: '', date: '', turno: '', name: '', phone: '', note: '' };
+let currentStep = 1;
+
+function openBooking(preselect) {
+  currentStep = 1;
+  bookingData = { service: '', date: '', turno: '', name: '', phone: '', note: '' };
+  document.querySelectorAll('.service-select').forEach(s => s.classList.remove('selected'));
+  document.querySelectorAll('.turno-btn').forEach(s => { s.classList.remove('selected'); s.style.background=''; s.style.color=''; });
+  if (preselect) {
+    const map = { lash: 'Extensão de Cílios', lip: 'Micropigmentação Labial', brow: 'Micropigmentação Shadow' };
+    bookingData.service = map[preselect];
+    document.querySelectorAll('.service-select').forEach(s => {
+      if (s.dataset.service === bookingData.service) s.classList.add('selected');
+    });
+  }
+  document.getElementById('bookingModal').classList.add('active');
+  showStep(1);
+}
+function closeBooking() { document.getElementById('bookingModal').classList.remove('active'); }
+function showStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.booking-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.booking-step[data-step="${n}"]`).classList.add('active');
+  const labels = ['Serviço', 'Data', 'Contato', 'Confirmar', 'Enviado'];
+  document.getElementById('stepNum').textContent = n <= 4 ? n : 4;
+  document.getElementById('stepLabel').textContent = labels[n-1];
+  document.getElementById('progressFill').style.width = (Math.min(n,4) * 25) + '%';
+  document.getElementById('btnPrev').classList.toggle('invisible', n === 1 || n === 5);
+  document.getElementById('btnNext').textContent = n === 4 ? 'Confirmar via WhatsApp ✓' : 'Próximo →';
+  document.getElementById('bookingNav').style.display = n === 5 ? 'none' : 'flex';
+  if (n === 4) {
+    document.getElementById('confirmService').textContent = bookingData.service || '—';
+    document.getElementById('confirmDate').textContent = bookingData.date ? new Date(bookingData.date + 'T00:00').toLocaleDateString('pt-BR') : '—';
+    document.getElementById('confirmTurno').textContent = bookingData.turno || '—';
+    document.getElementById('confirmName').textContent = bookingData.name || '—';
+    document.getElementById('confirmPhone').textContent = bookingData.phone || '—';
+  }
+}
+function nextStep() {
+  if (currentStep === 1 && !bookingData.service) { alert('Escolha um serviço'); return; }
+  if (currentStep === 2) {
+    bookingData.date = document.getElementById('bookDate').value;
+    if (!bookingData.date || !bookingData.turno) { alert('Escolha uma data e turno'); return; }
+  }
+  if (currentStep === 3) {
+    bookingData.name = document.getElementById('bookName').value.trim();
+    bookingData.phone = document.getElementById('bookPhone').value.trim();
+    bookingData.note = document.getElementById('bookNote').value.trim();
+    if (!bookingData.name || !bookingData.phone) { alert('Preencha nome e WhatsApp'); return; }
+  }
+  if (currentStep === 4) {
+    const dateFmt = bookingData.date ? new Date(bookingData.date + 'T00:00').toLocaleDateString('pt-BR') : '';
+    const msg = `Olá, Bia! Vim do site e quero agendar:%0A%0A✨ Serviço: ${bookingData.service}%0A📅 Data: ${dateFmt}%0A⏰ Turno: ${bookingData.turno}%0A👤 Nome: ${bookingData.name}%0A📱 WhatsApp: ${bookingData.phone}${bookingData.note ? '%0A📝 Obs: ' + encodeURIComponent(bookingData.note) : ''}`;
+    window.open(`https://wa.me/5568992397209?text=${msg}`, '_blank');
+    showStep(5);
+    return;
+  }
+  showStep(currentStep + 1);
+}
+function prevStep() { if (currentStep > 1) showStep(currentStep - 1); }
+
+document.querySelectorAll('.service-select').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.service-select').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    bookingData.service = el.dataset.service;
+  });
+});
+document.querySelectorAll('.turno-btn').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.turno-btn').forEach(s => { s.classList.remove('selected'); s.style.background = '#fdfaf7'; s.style.color = '#3d2b21'; });
+    el.classList.add('selected');
+    el.style.background = '#3d2b21';
+    el.style.color = '#fdfaf7';
+    bookingData.turno = el.dataset.turno;
+  });
+});
+
+document.getElementById('bookPhone').addEventListener('input', (e) => {
+  let v = e.target.value.replace(/\D/g,'');
+  if (v.length > 11) v = v.slice(0,11);
+  if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+  else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5}).*/, '($1) $2');
+  else if (v.length > 0) v = v.replace(/(\d{0,2}).*/, '($1');
+  e.target.value = v;
+});
+
+document.getElementById('bookDate').min = new Date().toISOString().split('T')[0];
+
+document.getElementById('bookingModal').addEventListener('click', (e) => {
+  if (e.target.id === 'bookingModal') closeBooking();
+});
+</script>
+</body>
+</html>
